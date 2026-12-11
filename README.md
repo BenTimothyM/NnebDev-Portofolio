@@ -1,5 +1,6 @@
-# NnebDev Portofolio
 ![NnebDev Portofolio banner](/banner.svg)
+
+# NnebDev Portofolio
 
 > A modern, lightweight, and fully responsive personal portfolio template for developers, designers, and students.
 
