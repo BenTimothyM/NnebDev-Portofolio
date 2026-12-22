@@ -1,68 +1,170 @@
 ![NnebDev Portofolio banner](/banner.svg)
 
-# NnebDev Portofolio
+# Nneb.Dev Portofolio V2
 
-> A modern, lightweight, and fully responsive personal portfolio template for developers, designers, and students.
+> A fast, minimalist, self-hosted personal portfolio and CMS built with **React 18**, **Vite**, **Tailwind CSS**, and **Supabase**.
 
 Built by **[Ben Timothy](https://github.com/BenTimothyM)** · [GitHub](https://github.com/BenTimothyM) · [Portfolio](https://nneb.is-a.dev/)
 
 ---
 
-## What is this?
+## Overview
 
-NnebDev Portofolio is a personal portfolio website template that helps you build a professional online presence without heavy frameworks. It works as a digital resume where you can showcase your skills, projects, and professional journey.
+**NnebDev Portofolio V2** is a full-stack personal portfolio platform designed to eliminate manual code edits and redeployments. It pairs a clean, responsive public showcase (`/`) with a protected sidebar-driven Admin Dashboard (`/admin/*`) backed by Supabase PostgreSQL, Auth, Storage, and Edge Functions.
 
-The template is built with native web technologies, so it loads quickly, adapts to all screen sizes, and puts the focus on your expertise, achievements, and contact information.
+All profile content, social links, education, experience, skills, projects (including programming languages and live demo toggles), certificates, contact provider settings, backup inbox messages, and visitor analytics are managed live from the browser.
+
+---
+
+## What's New in V2
+
+Compared to the original static HTML/CSS/JS template, V2 introduces:
+
+- **Self-hosted Admin CMS (`/admin/*`)** — Full CRUD dashboard with persistent sidebar layout, protected by Supabase Auth (single-owner, public signups disabled).
+- **Supabase Backend & Edge Function** — 11 normalized PostgreSQL tables with strict Row Level Security (RLS), `portfolio-assets` Storage bucket (`avatars/`, `cv/`, `certificates/`), and a `submit-contact` Edge Function that keeps external API keys (`contact_settings.access_key`) strictly server-side.
+- **Visitor Traffic Analytics** — Silent session-based `page_views` logger on `/` with daily/weekly/monthly Recharts bar charts distinguishing raw page views from unique visitors.
+- **Project Programming Languages** — Manage comma-separated programming languages per project in `/admin/projects`, displayed as monospace badges on cards and indexed in client-side search.
+- **Show More / Show Less Projects** — Displays 4 projects initially with a `Show More (N)` toggle and a `Show Less` button that appears only when expanded.
+- **Adaptive Theme Favicon** — SVG logo **N** automatically switches between light (white background, dark mark) and dark (dark background, white mark) to match both OS preferences and manual theme toggles.
+- **Ambient Glow & Glassmorphism** — Subtle fixed warm radial glow orbs behind translucent `.card` and Sonner toast surfaces (`color-mix` + `backdrop-filter: blur(12px)`), compatible with both light and dark modes.
+- **Motion & UX Polish** — Lenis smooth scrolling (public `/` only, disabled in `/admin/*`), GSAP ScrollTrigger word-by-word heading reveals, Framer Motion category pill transitions & certificate lightbox, flat skeleton shimmers, and client-side WebP image compression (`< 500KB`).
+- **Dual-Mode CV Download** — Switch seamlessly between uploading a PDF (`<= 5MB`) to Supabase Storage or linking an external CV URL.
+- **Security Hardening** — Protocol validation (`http://` / `https://` only), honeypot anti-spam field, Edge Function email cooldown rate limiting, strict MIME/size upload checks, and security headers in `vercel.json` (CSP, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`).
 
 ---
 
 ## Features
 
+### Public Portfolio (`/`)
 | Feature | Description |
-|---|---|
-| Responsive layout | Optimized for desktops, tablets, and smartphones. |
-| Lightweight | Built with pure HTML, CSS, and vanilla JavaScript, with no framework overhead. |
-| Minimalist UI | A clean design that emphasizes readability and a professional presentation. |
-| Easy to customize | Well-structured, commented code that makes it simple to change text, images, links, and branding colors. |
-| Contact integration | A ready-made section for email, professional networks, and social media links. |
+| :--- | :--- |
+| **Dark / Light Mode** | Persistent theme toggle (`localStorage.theme`) with system-preference default and adaptive SVG favicon. |
+| **Hero & Profile** | Dynamic role, name, headline, bio, avatar (stacks above text on mobile), CTA button, dual-mode CV download, and Lucide social links. |
+| **Experience & Education** | Structured timelines loaded dynamically with card-matched skeleton shimmers. |
+| **Tech Stack & Skills** | Automatically grouped into **Programming Languages**, **Frameworks**, and **Tools**. |
+| **Projects Showcase** | Dynamic category filter pills, instant client-side search (title, description, category, languages), programming language badges, `show_demo` visibility gate, and `Show More` / `Show Less`. |
+| **Certificates Lightbox** | Responsive 70–80% viewport Framer Motion modal with backdrop blur, closing via `X`, backdrop click, or `Esc` (pauses/resumes Lenis scroll). |
+| **Contact Form** | Client-side validation, hidden honeypot field, and secure server-side forwarding + backup save via the `submit-contact` Edge Function. |
+| **Auto Traffic Logger** | Silently logs anonymous `page_views` on `/` with `sessionStorage`-based unique visitor tracking. |
+
+### Admin Dashboard (`/admin/*`)
+| Route | Module | Core Functions |
+| :--- | :--- | :--- |
+| `/admin` | Overview | Total Page Views, Unique Visitors, content counts, and Recharts traffic chart (daily/weekly/monthly). |
+| `/admin/profile` | Hero & Profile | Edit profile fields, upload compressed avatar, manage dual-mode CV (PDF upload / external link), and CRUD social links with a tree-shaken Lucide icon picker. |
+| `/admin/education` | Education | Full CRUD for academic history. |
+| `/admin/experience` | Experience | Full CRUD for work/organization history. |
+| `/admin/skills` | Skills | Tabbed CRUD for `language`, `framework`, and `tool`. |
+| `/admin/projects` | Projects & Categories | Add/delete categories (`ON DELETE SET NULL`), CRUD projects, manage programming languages, and toggle `show_demo`. |
+| `/admin/certificates` | Certificates | CRUD certificates & achievements with client-side WebP compression and Storage cleanup on replace/delete. |
+| `/admin/contact` | Contact & Inbox | Read/mark-read/delete backup messages with external delivery status badges, and configure provider credentials. |
+
+---
+
+## Tech Stack
+
+- **Frontend:** React 18, Vite 6, Tailwind CSS 3, React Router v6, TanStack Query
+- **Animation & UI:** Framer Motion, GSAP + ScrollTrigger, Lenis, Lucide React, Recharts, Sonner
+- **Optimization:** `browser-image-compression`, flat skeleton shimmers, manual Rollup vendor chunking
+- **Backend:** Supabase (PostgreSQL, Auth, Storage, Edge Functions)
+- **Hosting:** Vercel (`vercel.json` SPA rewrites & HTTP security headers)
 
 ---
 
 ## Quickstart
 
-No build step or package installation is required.
+### 1. Clone & Install
 
 ```bash
 git clone https://github.com/BenTimothyM/<repository-name>.git
 cd <repository-name>
+npm install
 ```
 
-Open `index.html` in your browser to preview the site. Then edit the content to match your own profile.
+### 2. Configure Environment Variables
+
+Copy `.env.example` to `.env` and fill in your Supabase public credentials:
+
+```env
+VITE_SUPABASE_URL=https://your-project-ref.supabase.co
+VITE_SUPABASE_ANON_KEY=your-public-anon-key
+```
+
+> **Security:** Never add `SUPABASE_SERVICE_ROLE_KEY` or contact form access keys to `.env`.
+
+### 3. Set Up Supabase
+
+1. Run `supabase/migrations/001_init.sql` in the **Supabase SQL Editor**.
+   *(If upgrading an existing database that ran an older `001_init.sql`, also run `supabase/migrations/002_project_languages.sql`.)*
+2. Deploy the Edge Function: `supabase/functions/submit-contact`.
+3. In **Authentication → Providers → Email**, disable **Enable Signups**, then create your single admin user manually.
+
+### 4. Run Locally
+
+```bash
+npm run dev
+```
+
+Verify utility checks and production build:
+
+```bash
+npm run check:utils
+npm run build
+```
 
 ---
 
-## Customization
+## Deployment (Vercel)
 
-1. Replace the name, bio, and project details with your own information.
-2. Swap in your own images and links.
-3. Adjust the branding colors in the CSS to match your style.
+1. Push the repository to GitHub (`.env` is already ignored).
+2. Import the repository in [Vercel](https://vercel.com) (`Framework Preset: Vite`, `Build Command: npm run build`, `Output Directory: dist`).
+3. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in **Environment Variables**.
+4. Deploy. `vercel.json` handles SPA route refreshes (`/login`, `/admin/*`) and security headers automatically.
+
+---
+
+## Project Structure
+
+```text
+├── public/
+│   ├── favicon.svg              # OS-adaptive SVG logo (N)
+│   ├── favicon-light.svg        # Light-mode SVG favicon
+│   ├── favicon-dark.svg         # Dark-mode SVG favicon
+│   └── theme-init.js            # Pre-paint theme & favicon sync
+├── scripts/
+│   └── verify-utils.mjs         # Assert-based utility self-checks
+├── src/
+│   ├── components/              # Lightbox, RevealHeading, SafeImage, Skeletons, ThemeToggle, FooterCredit
+│   ├── hooks/                   # useAuth, useTheme, usePortfolioData
+│   ├── layouts/AdminLayout.jsx  # Sidebar dashboard layout (no Lenis)
+│   ├── lib/                     # supabase, utils, iconMap, upload
+│   └── pages/
+│       ├── Portfolio.jsx        # Public portfolio (/)
+│       ├── Login.jsx            # Admin login (/login)
+│       ├── NotFound.jsx         # 404 fallback
+│       └── admin/               # Overview & CMS CRUD pages
+├── supabase/
+│   ├── functions/submit-contact/
+│   └── migrations/              # 001_init.sql & 002_project_languages.sql
+└── vercel.json                  # SPA rewrites & security headers
+```
 
 ---
 
 ## Contributing
 
-Contributions, bug reports, and feature requests are welcome. If you want to improve the animations, add a dark mode toggle, or optimize the layout, feel free to contribute:
+Contributions, bug reports, and feature requests are welcome:
 
 ```bash
 # 1. Fork this repository
 # 2. Create your feature branch
-git checkout -b feature-amazing-idea
+git checkout -b feature/your-idea
 
 # 3. Commit your changes
-git commit -m 'Add some amazing idea'
+git commit -m "Add your idea"
 
 # 4. Push to the branch
-git push origin feature-amazing-idea
+git push origin feature/your-idea
 
 # 5. Open a Pull Request
 ```
@@ -71,7 +173,7 @@ git push origin feature-amazing-idea
 
 ## About
 
-This portfolio template was designed, developed, and is maintained by **[Ben Timothy](https://github.com/BenTimothyM)**.
+Designed, developed, and maintained by **[Ben Timothy](https://github.com/BenTimothyM)**.
 
 - **GitHub:** https://github.com/BenTimothyM
 - **Portfolio:** https://nneb.is-a.dev/
