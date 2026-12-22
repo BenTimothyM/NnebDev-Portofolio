@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Nneb.dev">
+  <style>
+    rect { fill: #FFFFFF; }
+    path { fill: #0F0F10; }
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #0F0F10; }
+      path { fill: #FFFFFF; }
+    }
+  </style>
+  <rect width="64" height="64" rx="4" />
+  <path d="M16 48V16h9l14 20V16h9v32h-9L25 28v20h-9z" />
+</svg>

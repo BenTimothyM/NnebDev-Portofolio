@@ -1,0 +1,244 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #F4F0E8;
+  --surface: #FDFCF8;
+  --surface-raised: #F4F3EF;
+  --text: #1B1917;
+  /* Darkened slightly from #7C766D for WCAG AA contrast on #F4F0E8 (per DESIGN.md note) */
+  --text-muted: #635E56;
+  --border: #E2DCD0;
+  --accent: #1B1917;
+  --accent-fg: #FFFFFF;
+  --focus-ring: #1B1917;
+  --warning: #8F6408;
+  --neutral: #6F6960;
+  --error: #A05B36;
+  --success: #4A6146;
+}
+
+html.dark {
+  --bg: #0F0F10;
+  --surface: #1D1D1E;
+  --surface-raised: #29292A;
+  --text: #F6F6F6;
+  --text-muted: #9E9E9F;
+  --border: #353536;
+  --accent: #F6F6F6;
+  --accent-fg: #0B0B0C;
+  --focus-ring: #686059;
+  --warning: #C7922B;
+  --neutral: #9E9E9F;
+  --error: #C97A52;
+  --success: #74946E;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  /* Ambient Glow fixed background orbs (non-scrolling, non-interactive) */
+  body::before,
+  body::after {
+    content: '';
+    position: fixed;
+    border-radius: 9999px;
+    filter: blur(120px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::before {
+    top: -10rem;
+    left: -10rem;
+    width: 34rem;
+    height: 34rem;
+    background: radial-gradient(circle, rgba(143, 100, 8, 0.06) 0%, transparent 70%);
+  }
+
+  body::after {
+    top: 40%;
+    right: -12rem;
+    width: 36rem;
+    height: 36rem;
+    background: radial-gradient(circle, rgba(111, 105, 96, 0.07) 0%, transparent 70%);
+  }
+
+  html.dark body::before {
+    background: radial-gradient(circle, rgba(246, 246, 246, 0.09) 0%, transparent 70%);
+  }
+
+  html.dark body::after {
+    background: radial-gradient(circle, rgba(199, 146, 43, 0.08) 0%, transparent 70%);
+  }
+
+  #root {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Let the fixed body glow show through the top-level page wrapper */
+  #root > .bg-bg {
+    background-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .type-display-xl {
+    font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+
+  .type-metric-xl {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .type-h1 {
+    font-size: 30.4px;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.3px;
+  }
+
+  .type-h2 {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.2px;
+  }
+
+  .type-h3 {
+    font-size: 16.8px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .type-label {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.45;
+    letter-spacing: 0.24px;
+  }
+
+  .type-mono-sm {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .type-badge {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.45;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-accent text-accent-fg rounded-xs px-4 py-2 text-[13px] font-medium transition-opacity hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 bg-transparent border border-ink text-ink rounded-xs px-4 py-2 text-[13px] font-medium transition-colors hover:bg-surface-raised disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 bg-transparent border border-hairline text-ink rounded-xs px-3 py-1.5 text-[13px] font-medium transition-colors hover:bg-surface-raised disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .card {
+    @apply border border-hairline rounded-xs;
+    background-color: color-mix(in srgb, var(--surface) 78%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .input {
+    @apply w-full bg-surface border border-hairline rounded-xs px-3 py-2 text-[14px] text-ink placeholder:text-muted transition-colors hover:border-ink focus:border-ink focus:outline-none;
+  }
+
+  .skeleton-flat {
+    background-color: var(--surface-raised);
+    animation: flatPulse 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes flatPulse {
+  0%, 100% {
+    background-color: var(--surface-raised);
+  }
+  50% {
+    background-color: var(--surface);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-flat {
+    animation: none;
+  }
+}
+
+/* Flat Sonner toast overrides per DESIGN.md (zero drop shadow) */
+[data-sonner-toast] {
+  background: color-mix(in srgb, var(--surface) 82%, transparent) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  font-family: 'DM Sans', system-ui, sans-serif !important;
+}
+
+[data-sonner-toast][data-type='success'] {
+  border-left: 3px solid var(--success) !important;
+}
+
+[data-sonner-toast][data-type='error'] {
+  border-left: 3px solid var(--error) !important;
+}
+
+[data-sonner-toast][data-type='warning'] {
+  border-left: 3px solid var(--warning) !important;
+}
+
+[data-sonner-toast][data-type='info'] {
+  border-left: 3px solid var(--neutral) !important;
+}
+
+/* Lenis utility rules */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
