@@ -101,7 +101,7 @@ export function AdminLayout() {
         >
           <div
             className="fixed inset-0"
-            style={{ backgroundColor: 'rgba(15, 15, 16, 0.7)' }}
+            style={{ backgroundColor: 'rgba(0, 0, 0, 0.7)' }}
             onClick={() => setSidebarOpen(false)}
           />
           <aside className="relative z-10 h-full w-64 border-r border-hairline bg-surface">
@@ -112,7 +112,7 @@ export function AdminLayout() {
 
       {/* Main content area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-hairline bg-surface px-4 sm:px-6">
+        <header className="header-glass sticky top-0 z-30 flex h-14 items-center justify-between border-b border-hairline px-4 sm:px-6">
           <div className="flex items-center gap-3">
             <button
               type="button"
