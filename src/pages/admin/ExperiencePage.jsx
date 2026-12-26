@@ -62,7 +62,6 @@ export function ExperiencePage() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="type-mono-sm text-muted">cms</p>
         <h1 className="type-h1 text-ink">experience</h1>
       </div>
 
