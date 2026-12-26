@@ -129,8 +129,8 @@ export function Overview() {
 
   const colors =
     theme === 'dark'
-      ? { views: '#F6F6F6', unique: '#C7922B', grid: '#353536', tick: '#9E9E9F' }
-      : { views: '#1B1917', unique: '#8F6408', grid: '#E2DCD0', tick: '#635E56' };
+      ? { views: '#FFFFFF', unique: '#737373', grid: '#262626', tick: '#A3A3A3' }
+      : { views: '#000000', unique: '#737373', grid: '#E5E5E5', tick: '#525252' };
 
   const cards = [
     { label: 'total page views', value: stats.totalViews, icon: Eye },
