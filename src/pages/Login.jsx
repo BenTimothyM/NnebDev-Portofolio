@@ -44,8 +44,8 @@ export function Login() {
 
   return (
     <div className="flex min-h-screen flex-col bg-bg text-ink">
-      <header className="border-b border-hairline px-6 py-3">
-        <div className="mx-auto flex max-w-5xl items-center justify-between">
+      <header className="header-glass sticky top-0 z-40 border-b border-hairline">
+        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-6">
           <Link to="/" className="inline-flex items-center gap-1.5 text-[13px] font-medium text-muted hover:text-ink">
             <ArrowLeft className="h-3.5 w-3.5" />
             back to portfolio
@@ -76,7 +76,7 @@ export function Login() {
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@nneb.dev"
+                placeholder="admin@nneb.is-a.dev"
                 className="input"
               />
             </label>
