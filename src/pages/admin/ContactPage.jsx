@@ -117,7 +117,6 @@ export function ContactPage() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="type-mono-sm text-muted">cms</p>
         <h1 className="type-h1 text-ink">contact & inbox</h1>
       </div>
 
