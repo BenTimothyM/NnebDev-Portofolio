@@ -1,6 +1,6 @@
 ![NnebDev Portofolio banner](/banner.svg)
 
-# Nneb.Dev Portofolio V2
+# Nneb.dev | Ben Timothy Portofolio V2
 
 > A fast, minimalist, self-hosted personal portfolio and CMS built with **React 18**, **Vite**, **Tailwind CSS**, and **Supabase**.
 
@@ -30,6 +30,15 @@ Compared to the original static HTML/CSS/JS template, V2 introduces:
 - **Motion & UX Polish** — Lenis smooth scrolling (public `/` only, disabled in `/admin/*`), GSAP ScrollTrigger word-by-word heading reveals, Framer Motion category pill transitions & certificate lightbox, flat skeleton shimmers, and client-side WebP image compression (`< 500KB`).
 - **Dual-Mode CV Download** — Switch seamlessly between uploading a PDF (`<= 5MB`) to Supabase Storage or linking an external CV URL.
 - **Security Hardening** — Protocol validation (`http://` / `https://` only), honeypot anti-spam field, Edge Function email cooldown rate limiting, strict MIME/size upload checks, and security headers in `vercel.json` (CSP, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`).
+
+### Latest Update — Monochrome Visual & UI Refresh (v2.1.0)
+
+- **Pure Monochrome Palette** — Standardized Light and Dark modes on a neutral black, white, and grayscale palette across CSS variables, status badges, Sonner toasts, lightbox/drawer overlays, and Recharts analytics.
+- **Dot Grid & Monochrome Ambient Glow** — Added a fixed `24px × 24px` radial dot grid background (`background-attachment: fixed`) for smooth Lenis scrolling, paired with multi-stop monochrome ambient glow orbs (`body::before` and `body::after`).
+- **Unified Glassmorphism Header & Footer** — Applied the translucent `.header-glass` treatment (`backdrop-filter: blur(14px)`) consistently to the sticky public header, mobile navigation drawer, login header (`/login`), admin header, and `FooterCredit`, with a lighter dark-mode tint.
+- **Seamless Theme Toggle** — Updated the Dark/Light mode toggle to a circular, borderless button that integrates cleanly into the header.
+- **Elevated Card Surfaces** — Added subtle layered box shadows to `.card` containers in both Light and Dark modes while keeping action buttons flat.
+- **Mobile Hero Alignment** — Centered the profile avatar, hero copy, CTA buttons, and social links on mobile screens (`Portfolio` and `HeroSkeleton`), preserving the two-column desktop layout.
 
 ---
 
@@ -174,6 +183,3 @@ git push origin feature/your-idea
 ## About
 
 Designed, developed, and maintained by **[Ben Timothy](https://github.com/BenTimothyM)**.
-
-- **GitHub:** https://github.com/BenTimothyM
-- **Portfolio:** https://nneb.is-a.dev/
