@@ -38,13 +38,13 @@ export function CertificateLightbox({ certificate, onClose, lenisRef }) {
           aria-modal="true"
           aria-label={certificate.title}
           className="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-sm"
-          style={{ backgroundColor: 'rgba(15, 15, 16, 0.85)' }}
+          style={{ backgroundColor: 'rgba(0, 0, 0, 0.85)' }}
         >
           <button
             type="button"
             onClick={onClose}
             aria-label="Close preview"
-            className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-xs border border-[#353536] bg-[#1D1D1E] text-[#F6F6F6] transition-colors hover:bg-[#29292A]"
+            className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-xs border border-[#262626] bg-[#0A0A0A] text-[#FFFFFF] transition-colors hover:bg-[#1A1A1A]"
           >
             <X className="h-5 w-5" />
           </button>
