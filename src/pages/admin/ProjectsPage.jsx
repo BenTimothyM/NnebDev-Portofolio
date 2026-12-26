@@ -130,7 +130,6 @@ export function ProjectsPage() {
   return (
     <div className="space-y-8">
       <div>
-        <p className="type-mono-sm text-muted">cms</p>
         <h1 className="type-h1 text-ink">projects & categories</h1>
       </div>
 
