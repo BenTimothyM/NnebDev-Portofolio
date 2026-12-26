@@ -1,17 +1,17 @@
 export function HeroSkeleton() {
   return (
-    <div className="grid gap-8 md:grid-cols-[1fr_200px] md:items-start">
-      <div className="space-y-4">
-        <div className="skeleton-flat h-4 w-32 rounded-none" />
-        <div className="skeleton-flat h-12 w-3/4 rounded-none" />
-        <div className="skeleton-flat h-4 w-full max-w-xl rounded-none" />
-        <div className="skeleton-flat h-4 w-5/6 max-w-lg rounded-none" />
-        <div className="flex gap-3 pt-2">
+    <div className="flex flex-col items-center gap-10 md:grid md:grid-cols-[1fr_220px] md:items-start">
+      <div className="order-2 w-full space-y-4 md:order-1">
+        <div className="skeleton-flat mx-auto h-4 w-32 rounded-none md:mx-0" />
+        <div className="skeleton-flat mx-auto h-12 w-3/4 rounded-none md:mx-0" />
+        <div className="skeleton-flat mx-auto h-4 w-full max-w-xl rounded-none md:mx-0" />
+        <div className="skeleton-flat mx-auto h-4 w-5/6 max-w-lg rounded-none md:mx-0" />
+        <div className="flex justify-center gap-3 pt-2 md:justify-start">
           <div className="skeleton-flat h-9 w-32 rounded-xs" />
           <div className="skeleton-flat h-9 w-32 rounded-xs" />
         </div>
       </div>
-      <div className="skeleton-flat aspect-square w-40 rounded-none md:w-full" />
+      <div className="skeleton-flat order-1 mx-auto aspect-square w-44 rounded-none md:order-2 md:mx-0 md:w-full" />
     </div>
   );
 }
