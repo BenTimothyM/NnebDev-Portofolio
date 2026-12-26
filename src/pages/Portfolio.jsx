@@ -238,12 +238,12 @@ export function Portfolio() {
   return (
     <div className="min-h-screen bg-bg text-ink">
       {/* Top Navbar */}
-      <header className="sticky top-0 z-40 border-b border-hairline bg-bg">
+      <header className="header-glass sticky top-0 z-40 border-b border-hairline">
         <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-6">
           <a
             href="#top"
             onClick={(e) => handleAnchorClick(e, '#top')}
-            className="font-mono text-[20px] font-bold tracking-tight text-ink"
+            className="font-mono text-[18px] font-bold tracking-tight text-ink"
           >
             nneb.dev
           </a>
@@ -275,7 +275,7 @@ export function Portfolio() {
         </div>
 
         {mobileMenuOpen && (
-          <nav className="border-t border-hairline bg-surface px-6 py-3 md:hidden" aria-label="Mobile">
+          <nav className="border-t border-hairline px-6 py-3 md:hidden" aria-label="Mobile">
             <div className="flex flex-col gap-2">
               {NAV_LINKS.map((link) => (
                 <a
@@ -309,8 +309,8 @@ export function Portfolio() {
           {profileQuery.isLoading ? (
             <HeroSkeleton />
           ) : (
-            <div className="grid gap-10 md:grid-cols-[1fr_220px] md:items-start">
-              <div className="order-2 space-y-5 md:order-1">
+            <div className="flex flex-col items-center gap-10 text-center md:grid md:grid-cols-[1fr_220px] md:items-start md:text-left">
+              <div className="order-2 w-full space-y-5 md:order-1">
                 <p className="type-label text-muted">
                   {profile?.role || 'Full-Stack Developer'}
                 </p>
@@ -328,12 +328,12 @@ export function Portfolio() {
                   </p>
                 )}
 
-                <p className="max-w-2xl text-[15.2px] leading-[1.55] text-ink whitespace-pre-line">
+                <p className="mx-auto max-w-2xl text-[15.2px] leading-[1.55] text-ink whitespace-pre-line md:mx-0">
                   {profile?.bio ||
                     'Personal portfolio powered by a self-hosted Supabase CMS. Configure your profile in /admin/profile to personalize this space.'}
                 </p>
 
-                <div className="flex flex-wrap items-center gap-3 pt-1">
+                <div className="flex flex-wrap items-center justify-center gap-3 pt-1 md:justify-start">
                   {ctaHref && (
                     <a
                       href={ctaHref}
@@ -363,7 +363,7 @@ export function Portfolio() {
                 </div>
 
                 {(socialQuery.data || []).length > 0 && (
-                  <div className="flex flex-wrap items-center gap-2 pt-2">
+                  <div className="flex flex-wrap items-center justify-center gap-2 pt-2 md:justify-start">
                     {socialQuery.data.map((item) => {
                       const href = sanitizeHref(item.url);
                       if (!href) return null;
@@ -386,13 +386,13 @@ export function Portfolio() {
                 )}
               </div>
 
-              <div className="order-1 w-44 md:order-2 md:w-full">
+              <div className="order-1 mx-auto w-44 md:order-2 md:mx-0 md:w-full">
                 <div className="border border-hairline bg-surface p-1.5">
                   <SafeImage
                     src={profile?.avatar_url}
                     alt={profile?.name || 'Ben Timothy'}
                     fallbackLabel="avatar"
-                    className="aspect-square w-full rounded-none object-cover"
+                    className="mx-auto aspect-square w-full rounded-none object-cover"
                   />
                 </div>
               </div>
